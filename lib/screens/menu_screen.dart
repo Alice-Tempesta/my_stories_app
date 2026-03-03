@@ -199,7 +199,7 @@ class _MenuScreenState extends State<MenuScreen> {
     return GestureDetector(
       // GestureDetector - ловит нажатия
       onTap: () {
-        // setState - "данные изменились, перерисуй экран"
+        // setState
         setState(() {
           _selectedIndex = index; // Запоминаем выбранный индекс
           _isMainScreen = false; // Мы не на главном экране
