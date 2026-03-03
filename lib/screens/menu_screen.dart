@@ -1,31 +1,30 @@
-import 'package:flutter/material.dart'; // Основная библиотека Flutter
-import 'exit_screen.dart'; // экраны
+import 'package:flutter/material.dart';
 import 'relations_screen.dart';
 import 'shop_screen.dart';
 import 'advertising_screen.dart';
-import 'package:flutter_svg/flutter_svg.dart'; // Для работы с SVG иконками
-import '../models/resources.dart'; // Модель данных для ресурсов
-import 'dart:async'; // Для таймеров
+import 'home_screen.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../models/resources.dart';
+import '../models/story_model.dart';
+import 'dart:async';
+import '../theme/app_theme.dart';
+import 'exit_screen.dart'; // для showExitDialog
 
-// Класс с константами цветов
-class AppColors {
-  // Основные цвета
-  static const Color background = Color(0xFFFFFFFF);
-  static const Color gold = Color(0xFFC59D77);
-  static const Color goldLight = Color(0xFFCDA683);
-  static const Color goldDark = Color(0xFF735233);
-  static const Color beige = Color(0xFFB9A28E);
-  static const Color darkGray = Color(0xFF121212);
-  static const Color brownGray = Color(0xFF3F3430);
-  static const Color darkBrownGray = Color(0xFF312F2F);
-  static const Color darkText = Color(0xFF191919);
-
-  // Полупрозрачные варианты
-  static Color goldWithOpacity(double opacity) => gold.withOpacity(opacity);
-  static Color blackWithOpacity(double opacity) => Colors.black.withOpacity(opacity);
-  static Color whiteWithOpacity(double opacity) => Colors.white.withOpacity(opacity);
-}
-
+/**
+ * ГЛАВНЫЙ ЭКРАН ПРИЛОЖЕНИЯ
+ *
+ * Этот экран является основным и содержит:
+ * - Фоновое изображение
+ * - Затемнение для читаемости контента
+ * - Переключаемые экраны (IndexedStack) - 4 экрана (ExitScreen теперь диалог!)
+ * - Верхнюю панель с ресурсами игрока (Квазар и Хронон)
+ * - Нижнее навигационное меню с 5 кнопками
+ *
+ * Особенности:
+ * - Использует Stack для наложения слоев друг на друга
+ * - Имеет таймер для автоматического восстановления хрононов
+ * - Кнопка "Выход" теперь показывает диалог подтверждения
+ */
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
 
@@ -34,148 +33,195 @@ class MenuScreen extends StatefulWidget {
 }
 
 class _MenuScreenState extends State<MenuScreen> {
+  /// Индекс текущего выбранного экрана в IndexedStack
+  /// 0 - HomeScreen (главный экран с историей)
+  /// 1 - RelationsScreen (экран отношений)
+  /// 2 - ShopScreen (экран магазина)
+  /// 3 - AdvertisingScreen (экран рекламы)
   int _selectedIndex = 0;
-  bool _isMainScreen = true;
 
+  /// Ресурсы игрока (Квазар и Хронон)
   late Resources _resources;
+
+  /// Таймер для автоматического пополнения хрононов каждую минуту
   late Timer _timer;
 
+  /// Тестовая история для отображения на главном экране
+  late StoryModel _demoStory;
+
+  /**
+   * initState - вызывается один раз при создании виджета
+   * Здесь мы инициализируем все данные:
+   * - Ресурсы игрока
+   * - Тестовую историю
+   * - Таймер для хрононов
+   */
   @override
   void initState() {
     super.initState();
-    _resources = Resources(Quasar: 123, Chronon: 17);
+    _resources = Resources(Quasar: 1000, Chronon: 3);
 
-    // Таймер для восстановления хрононов (каждую минуту)
+    // Создаем тестовую историю с путем к картинке
+    _demoStory = StoryModel(
+      id: '1',
+      coverImagePath: 'assets/cover_history/demo_story_cover.jpg',
+      title: 'Демо-версия',
+    );
+
+    // Таймер срабатывает каждую минуту для восстановления хрононов
     _timer = Timer.periodic(const Duration(minutes: 1), (timer) {
       setState(() {
-        _resources.addChronon();
+        _resources.addChronon(); // Добавляем 1 хронон
       });
     });
   }
 
+  /**
+   * dispose - вызывается при уничтожении виджета
+   * Здесь мы освобождаем ресурсы (останавливаем таймер)
+   */
   @override
   void dispose() {
-    _timer.cancel();
+    _timer.cancel(); // Останавливаем таймер, чтобы не было утечки памяти
     super.dispose();
   }
 
-  // Этот метод вызывается каждый раз, когда нужно отрисовать экран
-  // BuildContext - информация о том, где находится виджет в дереве
+  /**
+   * build - главный метод, который строит интерфейс
+   * Вызывается каждый раз при setState или при изменении размеров
+   */
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppTheme.background,
       body: Stack(
-        // Stack - все дети накладываются друг на друга
-        // Первый ребенок будет самым нижним слоем
+        // Stack - все дочерние виджеты накладываются друг на друга
+        // Первый в списке - самый нижний слой
         children: [
-          // Слой 1: Фоновое изображение
+          // СЛОЙ 1: Фоновое изображение (самый нижний)
           Positioned.fill(
-            // Positioned.fill - растягивает ребенка на весь родительский Stack
+            // Positioned.fill - растягивает ребенка на весь Stack
             child: Image.asset(
               'assets/images/background.jpg',
-              fit: BoxFit.cover,// Как картинка должна заполнять пространство
-              // cover - обрезать, но заполнить полностью
+              fit: BoxFit.cover, // Растягиваем, сохраняя пропорции
             ),
           ),
 
-          // Слой 2: Затемнение поверх фона
+          // СЛОЙ 2: Затемнение поверх фона
           Positioned.fill(
             child: Container(
-              color: AppColors.blackWithOpacity(0.2),
-              // Черный цвет с прозрачностью 20%
+              color: AppTheme.blackWithOpacity(0.2), // 20% черного цвета
             ),
           ),
 
-          // Слой 3: Основной контент (переключаемые экраны)
+          // СЛОЙ 3: Переключаемые экраны
           IndexedStack(
-            // IndexedStack - показывает только одного ребенка по индексу
-            index: _selectedIndex,// 0, 1, 2 или 3
-            children: const [
-              ExitScreen(),
-              RelationsScreen(),
-              ShopScreen(),
-              AdvertisingScreen(),
+            index: _selectedIndex, // Показываем только один экран по индексу
+            children: [
+              // Индекс 0: Главный экран с историей
+              HomeScreen(story: _demoStory),
+              // Индекс 1: Отношения (заглушка)
+              const RelationsScreen(),
+              // Индекс 2: Магазин (заглушка)
+              const ShopScreen(),
+              // Индекс 3: Реклама (заглушка)
+              const AdvertisingScreen(),
+              // ExitScreen БОЛЬШЕ НЕ ЭКРАН, а диалог!
             ],
           ),
 
-          /*
-          // Слой 4: Верхняя панель с ресурсами
+          // СЛОЙ 4: Верхняя панель с ресурсами
           Positioned(
-            top: 50, // Отступ сверху 50 пикселей
+            top: 50,  // Отступ от верхнего края 50px
             left: 20,
             right: 20,
             child: Row(
-              // Row - располагает детей горизонтально
               mainAxisAlignment: MainAxisAlignment.spaceBetween, // Равномерно по краям
               children: [
-                // Квазар. Левый индикатор
+                // Индикатор Квазара (слева)
                 _buildResourceIndicator(
                   iconPath: 'assets/images/quasar.svg',
                   value: _resources.Quasar,
                   label: 'Квазар',
                 ),
-                // Хронон. Правый индикатор
+                // Индикатор Хронона (справа)
                 _buildResourceIndicator(
                   iconPath: 'assets/images/chronon.png',
                   value: _resources.Chronon,
                   label: 'Хронон',
-                  isTimeResource: true,
+                  isTimeResource: true, // Показываем иконку часов
                 ),
               ],
             ),
           ),
 
-           */
-          // Слой 5: Нижнее меню
+          // СЛОЙ 5: Нижнее навигационное меню (самый верхний слой)
           Positioned(
-            bottom: 0, // Прижимаем к низу
+            bottom: 0,   // Прижимаем к нижнему краю
             left: 0,
             right: 0,
-            child: _buildBottomMenu(), // Вызываем метод, который строит меню
+            child: _buildBottomMenu(),
           ),
         ],
       ),
     );
   }
 
+  /**
+   * СТРОИТ НИЖНЕЕ МЕНЮ
+   *
+   * Создает контейнер с градиентом, рамкой и 5 кнопками:
+   * - Выход (теперь открывает диалог)
+   * - Отношения
+   * - Центральная звезда (Главный экран)
+   * - Магазин
+   * - Реклама
+   *
+   * @return Widget - готовое нижнее меню
+   */
   Widget _buildBottomMenu() {
     return Container(
-      height: 110, // Высота меню
+      height: 115, // Высота меню
       decoration: BoxDecoration(
-        // BoxDecoration - для украшения контейнера (цвет, градиент, рамка)
+        // Градиент от полупрозрачного к непрозрачному
         gradient: LinearGradient(
-          // Градиент от верхнего края к нижнему
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            AppColors.darkGray.withOpacity(0.20), // Почти прозрачный сверху
-            AppColors.brownGray.withOpacity(0.90),// Полностью непрозрачный снизу
-            AppColors.darkBrownGray,
+            AppTheme.darkGray.withOpacity(0.20),
+            AppTheme.brownGray.withOpacity(0.90),
+            AppTheme.darkBrownGray,
           ],
         ),
-        border: Border(top: BorderSide(color: AppColors.gold, width: 0.9),
+        // Верхняя золотая обводка
+        border: Border(
+          top: BorderSide(color: AppTheme.gold, width: 0.9),
         ),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,// Равномерное распределение
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly, // Равномерное распределение
         children: [
-          // Левые пункты (2 шт)
-          _buildMenuItem(0, 'Выход'), // Вызываем метод для пункта меню
+          // Кнопка Выход (индекс 0 для иконки, но НЕ переключает экран)
+          _buildMenuItem(0, 'Выход', isExitButton: true),
+          // Кнопка Отношения (индекс 1)
           _buildMenuItem(1, 'Отношения'),
-
-          // Центральная звездочка
-          _buildStarButton(), // Особый метод для звездочки
-
-          // Правые пункты (2 шт)
+          // Центральная звезда (возврат на главный экран)
+          _buildStarButton(),
+          // Кнопка Магазин (индекс 2)
           _buildMenuItem(2, 'Магазин'),
+          // Кнопка Реклама (индекс 3)
           _buildMenuItem(3, 'Реклама'),
         ],
       ),
     );
   }
 
-  // Метод для получения пути к иконке
+  /**
+   * ВОЗВРАЩАЕТ ПУТЬ К ИКОНКЕ ПО ИНДЕКСУ
+   *
+   * @param index - индекс пункта меню (0-3)
+   * @return String - путь к SVG файлу иконки
+   */
   String _getIconPath(int index) {
     switch (index) {
       case 0:
@@ -191,61 +237,72 @@ class _MenuScreenState extends State<MenuScreen> {
     }
   }
 
-  Widget _buildMenuItem(int index, String label) {
-    // Проверяем, выбран ли этот пункт
-    // _selectedIndex хранит индекс выбранного пункта
-    final isSelected = _selectedIndex == index;
+  /**
+   * СТРОИТ ОТДЕЛЬНЫЙ ПУНКТ МЕНЮ
+   *
+   * @param index - индекс пункта (0-3)
+   * @param label - текст под иконкой
+   * @param isExitButton - флаг, указывающий что это кнопка выхода
+   * @return Widget - готовый пункт меню
+   */
+  Widget _buildMenuItem(int index, String label, {bool isExitButton = false}) {
+    // Для кнопки выхода никогда не показываем выделение
+    // Для остальных - выделяем если индекс совпадает с выбранным
+    final isSelected = !isExitButton && _selectedIndex == index;
 
     return GestureDetector(
-      // GestureDetector - ловит нажатия
       onTap: () {
-        // setState - "данные изменились, перерисуй экран"
-        setState(() {
-          _selectedIndex = index; // Запоминаем выбранный индекс
-          _isMainScreen = false; // Мы не на главном экране
-        });
+        if (isExitButton) {
+          // Если это кнопка выхода - показываем диалог подтверждения
+          showExitDialog(context);
+        } else {
+          // Иначе переключаем экран
+          setState(() {
+            _selectedIndex = index;
+          });
+        }
       },
       child: Column(
-        // Column - располагает детей вертикально
         mainAxisSize: MainAxisSize.min, // Занимаем минимум места по высоте
         children: [
-          // Контейнер для иконки
+          // Контейнер для иконки (круглая форма)
           Container(
             width: 45,
             height: 45,
             decoration: BoxDecoration(
+              // Если пункт выбран - добавляем золотой градиент
               gradient: isSelected
                   ? LinearGradient(
-                // Если выбран - показываем градиент
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  AppColors.goldWithOpacity(0.3),
+                  AppTheme.goldWithOpacity(0.3),
                   Colors.transparent,
                 ],
               )
-                  : null, // Если не выбран - без градиента
+                  : null,
               shape: BoxShape.circle, // Круглая форма
             ),
+            // Сама иконка
             child: SvgPicture.asset(
-              // Сама иконка из SVG файла
-              _getIconPath(index), // Получаем путь к иконке по индексу
+              _getIconPath(index),
               width: 28,
               height: 28,
-              color: isSelected ? AppColors.gold : AppColors.beige,
+              color: isSelected ? AppTheme.gold : AppTheme.textPrimary,
             ),
           ),
-          const SizedBox(height: 4), // Просто пустое место высотой 4 пикселя
-          Text( // Текст под иконкой
+          const SizedBox(height: 4), // Отступ между иконкой и текстом
+          // Текст под иконкой
+          Text(
             label,
             style: TextStyle(
               fontSize: 12,
-              color: isSelected ? AppColors.gold : AppColors.beige,
+              color: isSelected ? AppTheme.gold : AppTheme.textPrimary,
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
               shadows: [
-                // Тень для текста
+                // Тень для лучшей читаемости
                 Shadow(
-                  color: AppColors.blackWithOpacity(0.3),
+                  color: AppTheme.blackWithOpacity(0.3),
                   blurRadius: 2,
                 ),
               ],
@@ -256,48 +313,55 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
+  /**
+   * СТРОИТ КНОПКУ-ЗВЕЗДУ (возврат на главный экран)
+   *
+   * Особенности:
+   * - Больше обычных кнопок (100x100)
+   * - Выступает вверх за границы меню (сдвиг -20px)
+   * - Имеет особое свечение (две тени)
+   * - Меняет обводку при выборе
+   *
+   * @return Widget - кнопка звезды
+   */
   Widget _buildStarButton() {
+    final isSelected = _selectedIndex == 0;
+
     return GestureDetector(
       onTap: () {
         setState(() {
-          _selectedIndex = -1; // -1 означает "главный экран"
-          _isMainScreen = true;
+          _selectedIndex = 0; // Переключаем на главный экран
         });
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Transform.translate - сдвигает ребенка
+          // Transform.translate - сдвигаем виджет
           Transform.translate(
-            offset: const Offset(0, -30), // Поднимаем звездочку вверх
+            offset: const Offset(0, -20), // Сдвигаем на 20px вверх
             child: Container(
-              width: 90, // Больше чем остальные
-              height: 90,
+              width: 100,
+              height: 100,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    AppColors.goldLight,
-                    AppColors.goldDark,
-                  ],
-                ),
+                gradient: AppTheme.goldGradient, // Золотой градиент
                 shape: BoxShape.circle,
                 boxShadow: [
-                  BoxShadow( // Тени для кнопки
-                    color: AppColors.goldWithOpacity(0.7),
+                  // Внешнее золотое свечение
+                  BoxShadow(
+                    color: AppTheme.goldWithOpacity(0.7),
                     blurRadius: 20,
                     spreadRadius: 3,
                   ),
+                  // Внутреннее белое свечение
                   BoxShadow(
-                    color: AppColors.whiteWithOpacity(0.3),
+                    color: AppTheme.whiteWithOpacity(0.3),
                     blurRadius: 15,
                     spreadRadius: -2,
                   ),
                 ],
                 border: Border.all(
-                  color: AppColors.gold,
-                  width: 3,
+                  color: isSelected ? Colors.white : AppTheme.gold,
+                  width: isSelected ? 4 : 3,
                 ),
               ),
               child: SvgPicture.asset(
@@ -308,48 +372,57 @@ class _MenuScreenState extends State<MenuScreen> {
               ),
             ),
           ),
+          const SizedBox(height: 4), // Отступ снизу
         ],
       ),
     );
   }
 
-  /*
-  // индикатор ресурсов
+  /**
+   * СТРОИТ ИНДИКАТОР РЕСУРСА (Квазар или Хронон)
+   *
+   * Создает красивый контейнер с:
+   * - Иконкой ресурса
+   * - Числовым значением
+   * - Опциональной иконкой часов для хронона
+   *
+   * @param iconPath - путь к иконке ресурса
+   * @param value - количество ресурса
+   * @param label - название ресурса
+   * @param isTimeResource - является ли хрононом (показывает часики)
+   * @return Widget - готовый индикатор
+   */
   Widget _buildResourceIndicator({
-    // required значит, что параметр обязателен
-    required String iconPath, // Путь к иконке
-    required int value, // Значение (сколько ресурса)
-    required String label,  // Название
+    required String iconPath,
+    required int value,
+    required String label,
     bool isTimeResource = false,
   }) {
     return Container(
+      // Внутренние отступы: слева/справа 12px, сверху/снизу 6px
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
+        // Белый градиент для фона
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppColors.whiteWithOpacity(0.95),
-            AppColors.whiteWithOpacity(0.8),
+            AppTheme.whiteWithOpacity(0.95),
+            AppTheme.whiteWithOpacity(0.8),
           ],
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(20), // Скругление углов
+        // Золотая обводка
         border: Border.all(
-          color: AppColors.goldWithOpacity(0.5),
+          color: AppTheme.goldWithOpacity(0.5),
           width: 1,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.blackWithOpacity(0.15),
-            blurRadius: 8,
-            spreadRadius: 1,
-          ),
-        ],
+        boxShadow: AppTheme.defaultShadow, // Тень
       ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisSize: MainAxisSize.min, // Минимальная ширина по содержимому
         children: [
-          // Иконка
+          // Иконка ресурса со скругленными углами
           ClipRRect(
             borderRadius: BorderRadius.circular(15),
             child: Image.asset(
@@ -357,6 +430,7 @@ class _MenuScreenState extends State<MenuScreen> {
               width: 30,
               height: 30,
               fit: BoxFit.cover,
+              // Если картинка не загрузилась - показываем заглушку
               errorBuilder: (context, error, stackTrace) {
                 return Container(
                   width: 30,
@@ -367,31 +441,29 @@ class _MenuScreenState extends State<MenuScreen> {
               },
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 8), // Отступ
 
-          // Число
+          // Значение ресурса (число)
           Text(
             value.toString(),
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: AppColors.darkText,
+              color: AppTheme.textDark,
             ),
           ),
 
-          // Если это хронон - покажем индикатор восстановления
+          // Если это хронон - добавляем иконку часов
           if (isTimeResource) ...[
             const SizedBox(width: 4),
             Icon(
               Icons.access_time,
               size: 16,
-              color: AppColors.gold,
+              color: AppTheme.gold,
             ),
           ],
         ],
       ),
     );
   }
-
-   */
 }
