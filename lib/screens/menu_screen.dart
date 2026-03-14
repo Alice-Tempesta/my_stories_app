@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'relations_screen.dart';
 import 'shop_screen.dart';
 import 'advertising_screen.dart';
@@ -132,15 +133,17 @@ class _MenuScreenState extends State<MenuScreen> {
 
           // СЛОЙ 4: Верхняя панель с ресурсами
           Positioned(
-            top: 50,  // Отступ от верхнего края 50px
+            top: 50, // Отступ от верхнего края 50px
             left: 20,
             right: 20,
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween, // Равномерно по краям
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              // Равномерно по краям
               children: [
                 // Индикатор Квазара (слева)
                 _buildResourceIndicator(
-                  iconPath: 'assets/images/quasar.svg',
+                  iconPath: 'assets/images/quasar.png',
                   value: _resources.Quasar,
                   label: 'Квазар',
                 ),
@@ -157,7 +160,7 @@ class _MenuScreenState extends State<MenuScreen> {
 
           // СЛОЙ 5: Нижнее навигационное меню (самый верхний слой)
           Positioned(
-            bottom: 0,   // Прижимаем к нижнему краю
+            bottom: 0, // Прижимаем к нижнему краю
             left: 0,
             right: 0,
             child: _buildBottomMenu(),
@@ -181,39 +184,26 @@ class _MenuScreenState extends State<MenuScreen> {
    */
   Widget _buildBottomMenu() {
     return Container(
-      height: 115, // Высота меню
-      decoration: BoxDecoration(
-        // Градиент от полупрозрачного к непрозрачному
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            AppTheme.darkGray.withOpacity(0.20),
-            AppTheme.brownGray.withOpacity(0.90),
-            AppTheme.darkBrownGray,
-          ],
-        ),
-        // Верхняя золотая обводка
-        border: Border(
-          top: BorderSide(color: AppTheme.gold, width: 0.9),
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly, // Равномерное распределение
-        children: [
-          // Кнопка Выход (индекс 0 для иконки, но НЕ переключает экран)
-          _buildMenuItem(0, 'Выход', isExitButton: true),
-          // Кнопка Отношения (индекс 1)
-          _buildMenuItem(1, 'Отношения'),
-          // Центральная звезда (возврат на главный экран)
-          _buildStarButton(),
-          // Кнопка Магазин (индекс 2)
-          _buildMenuItem(2, 'Магазин'),
-          // Кнопка Реклама (индекс 3)
-          _buildMenuItem(3, 'Реклама'),
-        ],
-      ),
-    );
+        height: 115, // Высота меню
+        child: Stack(children: [
+          SvgPicture.asset('assets/cover_history/bottom_menu.svg'),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            // Равномерное распределение
+            children: [
+              // Кнопка Выход (индекс 0 для иконки, но НЕ переключает экран)
+              _buildMenuItem(0, 'Выход', isExitButton: true),
+              // Кнопка Отношения (индекс 1)
+              _buildMenuItem(1, 'Отношения'),
+              // Центральная звезда (возврат на главный экран)
+              _buildStarButton(),
+              // Кнопка Магазин (индекс 2)
+              _buildMenuItem(2, 'Магазин'),
+              // Кнопка Реклама (индекс 3)
+              _buildMenuItem(3, 'Реклама'),
+            ],
+          ),
+        ]));
   }
 
   /**
@@ -273,13 +263,13 @@ class _MenuScreenState extends State<MenuScreen> {
               // Если пункт выбран - добавляем золотой градиент
               gradient: isSelected
                   ? LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  AppTheme.goldWithOpacity(0.3),
-                  Colors.transparent,
-                ],
-              )
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        AppTheme.goldWithOpacity(0.3),
+                        Colors.transparent,
+                      ],
+                    )
                   : null,
               shape: BoxShape.circle, // Круглая форма
             ),
@@ -399,71 +389,48 @@ class _MenuScreenState extends State<MenuScreen> {
     bool isTimeResource = false,
   }) {
     return Container(
-      // Внутренние отступы: слева/справа 12px, сверху/снизу 6px
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        // Белый градиент для фона
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            AppTheme.whiteWithOpacity(0.95),
-            AppTheme.whiteWithOpacity(0.8),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(20), // Скругление углов
-        // Золотая обводка
-        border: Border.all(
-          color: AppTheme.goldWithOpacity(0.5),
-          width: 1,
-        ),
-        boxShadow: AppTheme.defaultShadow, // Тень
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min, // Минимальная ширина по содержимому
-        children: [
-          // Иконка ресурса со скругленными углами
-          ClipRRect(
-            borderRadius: BorderRadius.circular(15),
-            child: Image.asset(
-              iconPath,
-              width: 30,
-              height: 30,
-              fit: BoxFit.cover,
-              // Если картинка не загрузилась - показываем заглушку
-              errorBuilder: (context, error, stackTrace) {
-                return Container(
-                  width: 30,
-                  height: 30,
-                  color: Colors.grey[300],
-                  child: const Icon(Icons.image_not_supported, size: 16),
-                );
-              },
-            ),
-          ),
-          const SizedBox(width: 8), // Отступ
+        // Внутренние отступы: слева/справа 12px, сверху/снизу 6px
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: Stack(
+          alignment: AlignmentGeometry.centerLeft,
+          children: [
+            if (!isTimeResource)
+              Container(
+                width: 122,
+                alignment: AlignmentGeometry.centerRight,
+                child: SvgPicture.asset(
+                  'assets/icons/resources_background.svg',
+                ),
+              )
+            else
+              SvgPicture.asset(
+                'assets/icons/resources_background.svg',
+              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisSize: MainAxisSize.min,
+              // Минимальная ширина по содержимому
+              children: [
+                // Иконка ресурса со скругленными углами
+                // ClipRRect(
 
-          // Значение ресурса (число)
-          Text(
-            value.toString(),
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: AppTheme.textDark,
-            ),
-          ),
-
-          // Если это хронон - добавляем иконку часов
-          if (isTimeResource) ...[
-            const SizedBox(width: 4),
-            Icon(
-              Icons.access_time,
-              size: 16,
-              color: AppTheme.gold,
+                Image.asset(
+                  iconPath,
+                  alignment: AlignmentDirectional.centerStart,
+                ),
+                // Значение ресурса (число)
+                Text(
+                  textAlign: TextAlign.end,
+                  value.toString(),
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textDark,
+                  ),
+                ),
+              ],
             ),
           ],
-        ],
-      ),
-    );
+        ));
   }
 }

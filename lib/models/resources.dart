@@ -9,7 +9,7 @@ class Resources {
 
   // Метод для обновления хрононов
   void addChronon() {
-    if (Chronon <= 4) {
+    if (Chronon < 4) {
       Chronon += 1;
     }
   }
