@@ -1,0 +1,751 @@
+{
+  "season": 1,
+  "episode": 1,
+  "metadata": {
+    "episode": 1,
+    "title": "Глаз с трещиной",
+    "description": "Ночь в Луксоре. Убит немецкий ученый. Лейла берется за расследование.",
+    "cover": "cover_egypt.jpg",
+    "energy_cost": 1,
+    "required_episode": null,
+    "release_date": "2024-06-15"
+  },
+  "nodes": {
+    "init_globals": {
+      "id": "init_globals",
+      "title": "Инициализация глобальных переменных",
+      "pid": "0",
+      "tags": [],
+      "hidden": true,
+      "characters": [],
+      "hide_characters": [],
+      "dialog": [],
+      "clear_text": false,
+      "actions": [
+        { "type": "set_global", "target": "intelligence", "value": 0 },
+        { "type": "set_global", "target": "heart", "value": 0 },
+        { "type": "set_global", "target": "intuition", "value": 0 },
+        { "type": "set_global", "target": "friendship_finn", "value": 0 },
+        { "type": "set_global", "target": "trust_mahmoud", "value": 0 },
+        { "type": "set_global", "target": "respect_winthrop", "value": 0 },
+        { "type": "set_global", "target": "found_red_clay", "value": false },
+        { "type": "set_global", "target": "clue_fingers_clay", "value": false },
+        { "type": "set_global", "target": "clue_belt_clay", "value": false },
+        { "type": "set_global", "target": "found_notebook", "value": false },
+        { "type": "set_global", "target": "went_to_tomb_first", "value": false },
+        { "type": "set_global", "target": "went_to_tent_first", "value": false },
+        { "type": "set_global", "target": "money", "value": 50 },
+        { "type": "set_global", "target": "leila_appearance", "value": "egypt" },
+        { "type": "set_global", "target": "leila_outfit", "value": "linen" }
+      ],
+      "next_node": "wardrobe",
+      "visual_links": ["wardrobe"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "wardrobe": {
+      "id": "wardrobe",
+      "title": "Гардероб: Выбор внешности",
+      "pid": "0.5",
+      "tags": [],
+      "hidden": false,
+      "background": "wardrobe_leila.jpg",
+      "music": "cairo_morning_ambient.mp3",
+      "characters": [],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Выберите внешность Лейлы." }
+      ],
+      "clear_text": false,
+      "choices": {
+        "prompt": "Какую внешность выбрать?",
+        "options": [
+          {
+            "text": "Египетская",
+            "conditions": [],
+            "actions": [
+              { "type": "set_global", "target": "leila_appearance", "value": "egypt" }
+            ],
+            "goto": "prolog_cut_1"
+          },
+          {
+            "text": "Афро",
+            "conditions": [],
+            "actions": [
+              { "type": "set_global", "target": "leila_appearance", "value": "afro" }
+            ],
+            "goto": "outfit_choice"
+          },
+          {
+            "text": "Европейская",
+            "conditions": [],
+            "actions": [
+              { "type": "set_global", "target": "leila_appearance", "value": "euro" }
+            ],
+            "goto": "outfit_choice"
+          }
+        ]
+      },
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "outfit_choice": {
+      "id": "outfit_choice",
+      "title": "Гардероб: Выбор образа",
+      "pid": "0.6",
+      "tags": [],
+      "hidden": false,
+      "background": "wardrobe_leila.jpg",
+      "characters": [],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Выберите образ для Лейлы." }
+      ],
+      "clear_text": false,
+      "choices": {
+        "prompt": "Какой образ выбрать?",
+        "options": [
+          {
+            "text": "Чёрный костюм (платный)",
+            "conditions": [],
+            "actions": [
+              { "type": "set_global", "target": "leila_outfit", "value": "black" }
+            ],
+            "goto": "prolog_cut_1"
+          },
+          {
+            "text": "Льняной костюм (бесплатный)",
+            "conditions": [],
+            "actions": [
+              { "type": "set_global", "target": "leila_outfit", "value": "linen" }
+            ],
+            "goto": "prolog_cut_1"
+          }
+        ]
+      },
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "prolog_cut_1": {
+      "id": "prolog_cut_1",
+      "title": "Пролог: Фогель у колонны",
+      "pid": "1.1",
+      "tags": [],
+      "hidden": false,
+      "background": "cut_scene_1.jpg",
+      "music": "ambient_night_desert.mp3",
+      "characters": [],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Лунный свет сочится сквозь частокол каменных колонн, выхватывая из мрака песок на полу и древние барельефы. Тишина давит на уши. Где-то далеко воет шакал." },
+        { "speaker": null, "text": "Немецкий ученый, Генрих Фогель, стоит на коленях у подножия колонны. Он не зарисовывает — он водит пальцем по резьбе, беззвучно шевеля губами, словно считывая тактильное послание." },
+        { "speaker": "fogel", "text": "Nein... Это не карта... Это расписание... Она опаздывает. Звезда опаздывает..." }
+      ],
+      "clear_text": false,
+      "next_node": "prolog_cut_2",
+      "visual_links": ["prolog_cut_2"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "prolog_cut_2": {
+      "id": "prolog_cut_2",
+      "title": "Пролог: Убийца позади",
+      "pid": "1.2",
+      "tags": [],
+      "hidden": false,
+      "background": "cut_scene_2.jpg",
+      "music": "ambient_night_desert.mp3",
+      "characters": [],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Сзади раздается шорох осыпающегося песка. Фогель замирает. Резко оборачивается. Никого. Только тени от колонн шевелятся на стенах, словно их колышет ветер, которого нет." },
+        { "speaker": "fogel", "text": "Исида... Исида... Исида..." },
+        { "speaker": null, "text": "Из темноты за его спиной бесшумно вырастает высокая фигура в черном. Лунный свет скользит по лезвию — короткому, ритуальному, древнему." }
+      ],
+      "clear_text": false,
+      "next_node": "prolog_cut_3",
+      "visual_links": ["prolog_cut_3"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "prolog_cut_3": {
+      "id": "prolog_cut_3",
+      "title": "Пролог: Момент убийства",
+      "pid": "1.3",
+      "tags": [],
+      "hidden": false,
+      "background": "cut_scene_3.jpg",
+      "sound": "wet_slice.mp3",
+      "characters": [],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Фогель продолжает сидеть на коленях, глядя в пустоту перед собой, и на его лице застывает страх." },
+        { "speaker": null, "text": "Раздался короткий влажный всхлип." },
+        { "speaker": null, "text": "Камера резко уходит вверх, уходя от тела, падающего лицом в песок. Взлетает выше колонн, к бездонному звездному небу Египта." }
+      ],
+      "clear_text": false,
+      "next_node": "cairo_morning_intro",
+      "visual_links": ["cairo_morning_intro"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "cairo_morning_intro": {
+      "id": "cairo_morning_intro",
+      "title": "Каир: Утро Лейлы",
+      "pid": "2",
+      "tags": [],
+      "hidden": false,
+      "background": "room_leila.jpg",
+      "music": "cairo_morning_ambient.mp3",
+      "sound": "door_knock_loud.mp3",
+      "characters": [
+        { "char": "leila_base_egypt", "emotion": "leila_egypt_thoughtfulness", "outfit": "leila_nightgown" },
+        { "char": "courier_base" }
+      ],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Город просыпается. Лавочники открывают ставни, кричат ослы, пахнет жасмином и свежим хлебом." },
+        { "speaker": null, "text": "Маленькая квартира Лейлы над лавкой." },
+        { "speaker": null, "text": "Лейла аль-Рашид (27 лет) стоит у окна в пижаме, распустив длинные волосы. Она смотрит на улицу, пьет остывший чай. На столе — папки с делами, револьвер, пустая чашка." },
+        { "speaker": null, "text": "Она проводит рукой по волосам, морщится от боли — вчерашняя драка даёт о себе знать. Начинает лениво поправлять прическу, когда в дверь грохочят." },
+        { "speaker": "messenger (off)", "text": "Лейла! Открывай, это срочно!" },
+        { "speaker": null, "text": "Лейла быстро допивает чай и накидывает пиджак." },
+        { "speaker": "leila (yelling)", "text": "Я не открываю до девяти! У меня график!" },
+        { "speaker": "messenger (off)", "text": "Твой график только что наняли! Сэр Реджинальд Уинтроп! Британский музей! Тут деньги!" },
+        { "speaker": null, "text": "Лейла замирает. Потом идет открывать." },
+        { "speaker": null, "text": "На пороге — запыхавшийся посыльный-египтянин с конвертом." },
+        { "speaker": null, "text": "Посыльный суёт конверт." },
+        { "speaker": "messenger", "text": "В отеле «Шеферд». Через час. Он ждать не любит." },
+        { "speaker": null, "text": "Лейла открывает конверт. Там — солидная пачка фунтов и короткая записка: «Убийство в Луксоре. Мне сказали, что вы лучший детектив в Египте. Пожалуйста, приезжайте. Р.У.»" },
+        { "speaker": null, "text": "Лейла смотрит на деньги, потом в зеркало. Коротко кивает своему отражению." },
+        { "speaker": "leila", "text": "Передай, что буду." }
+      ],
+      "clear_text": false,
+      "next_node": "shepherd_hotel_lobby",
+      "visual_links": ["shepherd_hotel_lobby"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "shepherd_hotel_lobby": {
+      "id": "shepherd_hotel_lobby",
+      "title": "Отель Шеферд: Лобби",
+      "pid": "3",
+      "tags": [],
+      "hidden": false,
+      "background": "lobby_shepard.jpg",
+      "music": "hotel_lobby_refined.mp3",
+      "characters": [
+        { "char": "leila_base_egypt", "emotion": "leila_egypt_thoughtfulness", "outfit": "jacket" },
+        { "char": "porter_base" },
+        { "char": "winthrop_base" }
+      ],
+      "hide_characters": ["porter"],
+      "dialog": [
+        { "speaker": null, "text": "Отель «Шеферд», Каир. Роскошное лобби. Воздух здесь пахнет дорогим табаком, полированным деревом и деньгами." },
+        { "speaker": null, "text": "Лейла входит в своём лучшем и единственном приличном костюме, но который все равно выдает в ней чужачку в этом храме колониального шика." },
+        { "speaker": "porter", "text": "Мадемуазель... вам кого?" },
+        { "speaker": "leila", "text": "Сэра Реджинальда. Он ждет меня." },
+        { "speaker": null, "text": "Портье хочет возразить, но в этот момент выходит Сэр Реджинальд Уинтроп." },
+        { "speaker": "winthrop", "text": "Мадемуазель аль-Рашид?" },
+        { "speaker": "leila", "text": "Сэр Уинтроп. Здравствуйте. Да, это я." },
+        { "speaker": "winthrop", "text": "Как я написал вам ранее, произошло убийство, дорогая. Мне сказали, что вы лучшая в своем деле, а что самое важное — вы местная, вы знаете порядки, лучше понимаете местных. И я ценю вашу... аутентичность." }
+      ],
+      "clear_text": false,
+      "choices": {
+        "prompt": "Как ответить сэру Уинтропу?",
+        "options": [
+          {
+            "text": "Рационально: «Убийство — это математика, сэр. Два плюс два всегда четыре»",
+            "conditions": [],
+            "actions": [
+              { "type": "add_global", "target": "intelligence", "value": 1 },
+              { "type": "add_global", "target": "respect_winthrop", "value": 1 }
+            ],
+            "goto": "winthrop_response_1"
+          },
+          {
+            "text": "Сердечно: «Убит человек, сэр. Давайте не будем забывать о сострадании»",
+            "conditions": [],
+            "actions": [
+              { "type": "add_global", "target": "heart", "value": 1 }
+            ],
+            "goto": "winthrop_response_2"
+          },
+          {
+            "text": "С интуицией: «Что-то в этом деле не так. И вы это знаете, сэр»",
+            "conditions": [
+              { "type": "global", "target": "intuition", "operator": ">=", "value": 2 }
+            ],
+            "actions": [
+              { "type": "add_global", "target": "intuition", "value": 1 },
+              { "type": "add_global", "target": "respect_winthrop", "value": 2 }
+            ],
+            "goto": "winthrop_response_3"
+          }
+        ]
+      },
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "winthrop_response_1": {
+      "id": "winthrop_response_1",
+      "title": "Реакция Уинтропа (Рациональный ответ)",
+      "pid": "4",
+      "tags": [],
+      "hidden": false,
+      "characters": [
+        { "char": "winthrop_smirk" }
+      ],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Уинтроп на секунду застывает, потом усмехается." },
+        { "speaker": "winthrop", "text": "Прошу в мой номер. И... приготовьтесь. Я нанял вам помощника. От британского музея. Чтобы вы не потерялись в дебрях науки." },
+        { "speaker": "leila", "text": "Я выросла в дебрях науки. Но как скажете." }
+      ],
+      "clear_text": false,
+      "next_node": "winthrop_hotel_room",
+      "visual_links": ["winthrop_hotel_room"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "winthrop_response_2": {
+      "id": "winthrop_response_2",
+      "title": "Реакция Уинтропа (Сердечный ответ)",
+      "pid": "5",
+      "tags": [],
+      "hidden": false,
+      "characters": [
+        { "char": "winthrop_frowning" }
+      ],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Уинтроп на секунду застывает, потом усмехается." },
+        { "speaker": "winthrop", "text": "Прошу в мой номер. И... приготовьтесь. Я нанял вам помощника. От британского музея. Чтобы вы не потерялись в дебрях науки." },
+        { "speaker": "leila", "text": "Я выросла в дебрях науки. Но как скажете." }
+      ],
+      "clear_text": false,
+      "next_node": "winthrop_hotel_room",
+      "visual_links": ["winthrop_hotel_room"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "winthrop_response_3": {
+      "id": "winthrop_response_3",
+      "title": "Реакция Уинтропа (Интуитивный ответ)",
+      "pid": "6",
+      "tags": [],
+      "hidden": false,
+      "characters": [
+        { "char": "winthrop_frowning" }
+      ],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Уинтроп на секунду застывает, потом усмехается." },
+        { "speaker": "winthrop", "text": "Прошу в мой номер. И... приготовьтесь. Я нанял вам помощника. От британского музея. Чтобы вы не потерялись в дебрях науки." },
+        { "speaker": "leila", "text": "Я выросла в дебрях науки. Но как скажете." }
+      ],
+      "clear_text": false,
+      "next_node": "winthrop_hotel_room",
+      "visual_links": ["winthrop_hotel_room"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "winthrop_hotel_room": {
+      "id": "winthrop_hotel_room",
+      "title": "Номер Уинтропа",
+      "pid": "7",
+      "tags": [],
+      "hidden": false,
+      "background": "office_winthrop.jpg",
+      "sound": "photos_dropped.mp3",
+      "characters": [
+        { "char": "finn_base", "emotion": "finn_discontent" }
+      ],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "За столом, заваленным картами и фотографиями, сидит Финн О'Коннелл (28 лет, рыжий, небритый, в мятом костюме). Он пытается зажечь потухшую трубку и чертыхается." },
+        { "speaker": "finn", "text": "Сэр Реджинальд, если ваша «лучшая» опоздает еще на минуту, клянусь, я спущусь в бар и начну спиваться профессионально. В этой треклятой стране даже ждать — жарко." },
+        { "speaker": "leila", "text": "В этой стране не жарко. В этой стране — горячо. Как ирландский виски, который вы пьете вместо чая по утрам." },
+        { "speaker": null, "text": "Финн поднимает глаза. Смотрит на нее. Лейла выдерживает его взгляд." },
+        { "speaker": "finn", "text": "Вы... вы и есть детектив?" },
+        { "speaker": "leila", "text": "А вы — мой помощник? Боже, спаси меня от образованных ирландцев." },
+        { "speaker": "winthrop", "text": "Прекрасно! Вы понравились друг другу. Теперь к делу." },
+        { "speaker": null, "text": "Он бросает на стол фотографии. Крупным планом — тело немца в храме, перерезанное горло, и амулет на его шее: золотой Уджат с трещиной посередине." },
+        { "speaker": "leila", "text": "Глаз Гора. Расколотый. Что это значит?" },
+        { "speaker": "finn", "text": "Уджат — символ защиты, целостности, здоровья. Расколотый означает, что защита снята. Что целостность нарушена. В мифологии это... это очень плохой знак." },
+        { "speaker": "leila", "text": "Вы верите в знаки?" },
+        { "speaker": "finn", "text": "Я верю в то, что убийца хотел что-то сказать. Или кого-то предупредить." },
+        { "speaker": "winthrop", "text": "Фогель — мой старый друг. Он искал... кое-что. В Луксоре. Теперь он мертв. Я хочу знать, кто убил. И что он нашёл перед смертью. Деньги не важны." },
+        { "speaker": "leila", "text": "Что он искал?" },
+        { "speaker": null, "text": "Уинтроп и Финн переглядываются." },
+        { "speaker": "finn", "text": "Мы скажем вам в поезде. Если вы согласитесь." }
+      ],
+      "clear_text": false,
+      "choices": {
+        "prompt": "Как отреагировать?",
+        "options": [
+          {
+            "text": "Сдержанно кивнуть",
+            "conditions": [],
+            "actions": [
+              { "type": "add_global", "target": "intelligence", "value": 1 }
+            ],
+            "goto": "leila_leaves_hotel"
+          },
+          {
+            "text": "Агрессивно: «Хватит игр. Говорите сейчас»",
+            "conditions": [],
+            "actions": [
+              { "type": "add_global", "target": "heart", "value": 1 }
+            ],
+            "goto": "leila_leaves_hotel_aggressive"
+          }
+        ]
+      },
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "leila_leaves_hotel": {
+      "id": "leila_leaves_hotel",
+      "title": "Лейла уходит (Сдержанно)",
+      "pid": "8",
+      "tags": [],
+      "hidden": false,
+      "characters": [],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Она уходит. Финн смотрит ей вслед." },
+        { "speaker": "finn", "text": "Она мне не нравится." },
+        { "speaker": "winthrop", "text": "Мне тоже. Но она лучшая. Идемте, доктор О'Коннелл. Нас ждёт убийство." }
+      ],
+      "clear_text": false,
+      "next_node": "scene_4_train_cairo_luxor",
+      "visual_links": ["scene_4_train_cairo_luxor"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "leila_leaves_hotel_aggressive": {
+      "id": "leila_leaves_hotel_aggressive",
+      "title": "Лейла уходит (Агрессивно)",
+      "pid": "9",
+      "tags": [],
+      "hidden": false,
+      "characters": [],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Она уходит, хлопнув дверью. Финн смотрит ей вслед." },
+        { "speaker": "finn", "text": "Она мне решительно не нравится." },
+        { "speaker": "winthrop", "text": "Мне тоже. Но она лучшая. Идемте, доктор О'Коннелл. Нас ждёт убийство." }
+      ],
+      "clear_text": false,
+      "next_node": "scene_4_train_cairo_luxor",
+      "visual_links": ["scene_4_train_cairo_luxor"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "scene_4_train_cairo_luxor": {
+      "id": "scene_4_train_cairo_luxor",
+      "title": "Поезд в Луксор: Вечер",
+      "pid": "10",
+      "tags": [],
+      "hidden": false,
+      "background": "train_sunset.jpg",
+      "music": "train_rhythmic.mp3",
+      "characters": [
+        { "char": "leila_base_egypt", "emotion": "leila_egypt_thoughtfulness" },
+        { "char": "finn_base", "emotion": "finn_thoughtfulness" }
+      ],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Закат красит пустыню в оранжевый и фиолетовый. В купе полумрак. Лампы еще не зажгли." },
+        { "speaker": null, "text": "Лейла сидит у окна, подобрав ноги, смотрит на проплывающие пальмы. Ее лицо освещено последними лучами солнца." },
+        { "speaker": null, "text": "Финн сидит напротив. Пытается читать книгу с иероглифами, но постоянно косится на нее. В руках — потухшая трубка." },
+        { "speaker": null, "text": "Он наконец закрывает книгу и раскуривает трубку, пуская дым к потолку." },
+        { "speaker": "finn", "text": "Значит, вы тот самый гениальный сыщик, о котором мне говорили в музее? Таинственная восточная женщина, которая раскрывает преступления одним взглядом?" },
+        { "speaker": "leila", "text": "Я тот самый сыщик, которого уволили из музея, если вы об этом." },
+        { "speaker": "finn", "text": "За что?" },
+        { "speaker": "leila", "text": "Нашла то, что не просили искать. Сказала то, что не просили говорить." },
+        { "speaker": null, "text": "Финн усмехается. Усмешка выходит кривой." },
+        { "speaker": "finn", "text": "О, я знаю это чувство. Меня выгнали из трёх университетов. Из Дублина — за драку с профессором, который назвал ирландцев «неспособными к науке». Из Оксфорда — за то, что опубликовал статью о том, что британские коллекционеры — воры. Из Каира пока не выгоняли, но я работаю над этим." },
+        { "speaker": "leila", "text": "И поэтому вы здесь? Ищите правду?" },
+        { "speaker": "finn", "text": "Именно так. Ищу правду. И, видимо, буду искать ее с женщиной, которая не умеет улыбаться." },
+        { "speaker": null, "text": "Лейла смотрит в окно. На ее губах появляется тень улыбки." }
+      ],
+      "clear_text": false,
+      "next_node": "train_night_scene",
+      "visual_links": ["train_night_scene"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "train_night_scene": {
+      "id": "train_night_scene",
+      "title": "Ночь в поезде",
+      "pid": "11",
+      "tags": [],
+      "hidden": false,
+      "background": "train_night.jpg",
+      "sound": "train_whistle.mp3",
+      "characters": [],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Стук колес усиливается. Гудок паровоза." },
+        { "speaker": null, "text": "За окном чернильная тьма и невероятно крупные звезды. Поезд мчится в ночь, в Луксор, навстречу убийству." }
+      ],
+      "clear_text": false,
+      "next_node": "scene_5_luxor_crime_scene",
+      "visual_links": ["scene_5_luxor_crime_scene"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "scene_5_luxor_crime_scene": {
+      "id": "scene_5_luxor_crime_scene",
+      "title": "Луксор: Храм, место преступления",
+      "pid": "12",
+      "tags": [],
+      "hidden": false,
+      "background": "luxor_entrance_morning.jpg",
+      "music": "temple_morning_ambient.mp3",
+      "characters": [
+        { "char": "group_leila_finn_luxor" },
+        { "char": "policeman_base", "emotion": "policeman_cigarette_mouth" }
+      ],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Храм Луксора. Утро. Солнце уже поднялось, но в тени колонн ещё прохладно." },
+        { "speaker": null, "text": "Лейла и Финн стоят у массивной колонны, где нашли тело Фогеля. На песке — тёмное пятно, которое не успели убрать." },
+        { "speaker": null, "text": "Местный полицейский офицер, Махмуд (50 лет, усталый, мундир мятый, в зубах сигарета), стоит рядом, нервно переступая с ноги на ногу." },
+        { "speaker": "mahmoud", "text": "Я же сказал вашим в Каире — ограбление. Пришёл какой-то оборванец, ударил, забрал деньги. Бывает. Туристы, знаете ли, любят светить кошельками там, где не надо." },
+        { "speaker": null, "text": "Лейла, не слушая его, обходит колонну по кругу, изучая землю." },
+        { "speaker": "leila", "text": "Пришёл оборванец, перерезал горло немецкому профессору, забрал деньги, но оставил золотой амулет на шее. Логично." },
+        { "speaker": "mahmoud", "text": "Амулет? Дрянной амулет. Стекло, позолота осыпалась. Трещина посередине. Такой на каждом углу по пять пиастров продают. Зачем его забирать?" },
+        { "speaker": "finn", "text": "Это не дрянной амулет, офицер. Это Уджат. Глаз Гора. Символ исцеления и защиты. Трещина… Трещина могла появиться от удара. Или…" },
+        { "speaker": "leila", "text": "Или её сделали нарочно. Чтобы глаз стал слепым. Чтобы защита не сработала." },
+        { "speaker": "mahmoud", "text": "Слушайте, мисс Лейла. Вы тут выросли, вы знаете наших людей. Ночью, в храме, без охраны… Сами виноваты. Я составлю отчет, и дело закроют. Если у сэра Уинтропа есть вопросы, пусть пишет официальный запрос. Через год, может, ответим." },
+        { "speaker": null, "text": "Махмуд разворачивается и уходит, насвистывая." },
+        { "speaker": "finn", "text": "«Через год»! Да он даже следов не огородил! Тут всё истоптали! Я вижу минимум три пары разных ботинок поверх его собственных! Это возмутительно!" }
+      ],
+      "clear_text": false,
+      "actions": [
+        { "type": "add_global", "target": "heart", "value": 1 }
+      ],
+      "choices": {
+        "prompt": "Как продолжить расследование?",
+        "options": [
+          {
+            "text": "🔍 Осмотреть место преступления",
+            "conditions": [],
+            "actions": [
+              { "type": "add_global", "target": "intelligence", "value": 1 },
+              { "type": "set_global", "target": "found_red_clay", "value": true }
+            ],
+            "goto": "investigate_temple_rational"
+          },
+          {
+            "text": "💬 Поговорить с Махмудом",
+            "conditions": [],
+            "actions": [
+              { "type": "add_global", "target": "heart", "value": 1 },
+              { "type": "set_global", "target": "clue_fingers_clay", "value": true },
+              { "type": "add_global", "target": "trust_mahmoud", "value": 1 }
+            ],
+            "goto": "investigate_temple_heart"
+          },
+          {
+            "text": "📞 Позвонить информатору в морг (10 фунтов)",
+            "conditions": [
+              { "type": "global", "target": "money", "operator": ">=", "value": 10 }
+            ],
+            "actions": [
+              { "type": "add_global", "target": "intuition", "value": 1 },
+              { "type": "add_global", "target": "friendship_finn", "value": 2 },
+              { "type": "set_global", "target": "clue_belt_clay", "value": true },
+              { "type": "sub_global", "target": "money", "value": 10 }
+            ],
+            "goto": "investigate_temple_friendship"
+          }
+        ]
+      },
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": true
+    },
+    "investigate_temple_rational": {
+      "id": "investigate_temple_rational",
+      "title": "Расследование: Рациональный подход",
+      "pid": "13",
+      "tags": [],
+      "hidden": false,
+      "background": "luxor_entrance_morning.jpg",
+      "characters": [
+        { "char": "leila_base_egypt", "emotion": "leila_egypt_curiosity" },
+        { "char": "finn_base", "emotion": "finn_interest" }
+      ],
+      "hide_characters": ["policeman"],
+      "dialog": [
+        { "speaker": null, "text": "Лейла и Финн сосредотачиваются на осмотре места." },
+        { "speaker": "finn", "text": "Смотри, вот здесь странные царапины на колонне. След от падения тела или борьбы?" },
+        { "speaker": null, "text": "Лейла находит в щели между камнями комок сухой глины с вкраплениями красного пигмента." },
+        { "speaker": "leila", "text": "Это первая улика, которую полиция проморгала. Красная глина. В Луксоре такой нет." }
+      ],
+      "clear_text": false,
+      "next_node": "scene_6_hotel_veranda_evening",
+      "visual_links": ["scene_6_hotel_veranda_evening"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "investigate_temple_heart": {
+      "id": "investigate_temple_heart",
+      "title": "Расследование: Разговор с Махмудом",
+      "pid": "14",
+      "tags": [],
+      "hidden": false,
+      "background": "luxor_entrance_morning.jpg",
+      "characters": [
+        { "char": "leila_base_egypt", "emotion": "leila_egypt_thoughtfulness" },
+        { "char": "policeman_base", "emotion": "policeman_discontent" }
+      ],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Махмуд останавливается, оглядывается. Говорит тихо, почти шепотом." },
+        { "speaker": "mahmoud", "text": "Я не знаю имени. Деньги с запиской я нашел у себя в столе, в офисе. А в записке… Нет, Лейла, прости меня, но я не могу рассказать тебе. Но и уйти, оставив тебя ни с чем, тоже не смогу. На пальцах покойного были следы красной, сухой глины." },
+        { "speaker": "leila", "text": "Спасибо, Махмуд. Я этого не забуду." }
+      ],
+      "clear_text": false,
+      "next_node": "scene_6_hotel_veranda_evening",
+      "visual_links": ["scene_6_hotel_veranda_evening"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "investigate_temple_friendship": {
+      "id": "investigate_temple_friendship",
+      "title": "Расследование: Информатор",
+      "pid": "15",
+      "tags": [],
+      "hidden": false,
+      "background": "luxor_entrance_morning.jpg",
+      "characters": [
+        { "char": "leila_base_egypt", "emotion": "leila_egypt_smirk" },
+        { "char": "finn_base", "emotion": "finn_mistrust_irony" }
+      ],
+      "hide_characters": ["policeman"],
+      "dialog": [
+        { "speaker": null, "text": "Лейла возвращается с победным блеском в глазах." },
+        { "speaker": "leila", "text": "Звонила своему человеку в городском морге. На ремне убитого — следы красного вещества. Похоже на глину. Но радоваться рано: при встрече с ним нужно будет расплатиться. Он попросил десять фунтов." },
+        { "speaker": "finn", "text": "Погоди… Ты только что... купила улику у санитара? За десять фунтов?" },
+        { "speaker": "leila", "text": "Я купила информацию. Он дает мне детали, я даю ему на жизнь. Честный обмен. Добро пожаловать в Египет, доктор." }
+      ],
+      "clear_text": false,
+      "next_node": "scene_6_hotel_veranda_evening",
+      "visual_links": ["scene_6_hotel_veranda_evening"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "scene_6_hotel_veranda_evening": {
+      "id": "scene_6_hotel_veranda_evening",
+      "title": "Веранда отеля: Вечер",
+      "pid": "16",
+      "tags": [],
+      "hidden": false,
+      "background": "hotel_veranda_evening.jpg",
+      "music": "evening_calm.mp3",
+      "characters": [
+        { "char": "finn_base", "emotion": "finn_smile" },
+        { "char": "leila_base_egypt", "emotion": "leila_egypt_dreaminess" }
+      ],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Небольшой столик, заваленный картами, фотографиями и заметками. Вечереет." },
+        { "speaker": null, "text": "Финн заваривает чай из своего запаса, привезенного из Англии." },
+        { "speaker": null, "text": "Лейла сидит в плетеном кресле." },
+        { "speaker": "finn", "text": "Итак, что мы имеем? Профессор Фогель, немецкий эпиграфист мирового уровня, приезжает в Луксор. Через три дня его находят с перерезанным горлом в Луксорском храме. Полиция списывает на грабёж. Но у него на шее — ритуально испорченный амулет, а в карманах — чистый носовой платок и блокнот с зашифрованными записями." },
+        { "speaker": null, "text": "Он ставит чашку перед девушкой. Лейла не притрагивается к чаю. Она вертит в пальцах фотографию амулета, рассматривая трещину." },
+        { "speaker": "finn", "text": "Где связь, Лейла? Где та ниточка, за которую стоит потянуть?" }
+      ],
+      "clear_text": false,
+      "next_node": "finn_reaction_clue",
+      "visual_links": ["finn_reaction_clue"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": false
+    },
+    "finn_reaction_clue": {
+      "id": "finn_reaction_clue",
+      "title": "Реакция Финна на улику",
+      "pid": "17",
+      "tags": [],
+      "hidden": false,
+      "sound": "dog_bark_far.mp3",
+      "characters": [],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Финн внимательно смотрит на Лейлу, потом на улику." },
+        { "speaker": "finn", "text": "Знаешь… Когда сэр Реджинальд сказал, что со мной поедет «местный помощник», я представлял себе человека, который будет носить приборы и договариваться с погонщиками ослов. Я ошибался. Ты — детектив, Лейла. Настоящий." },
+        { "speaker": null, "text": "Лейла впервые подносит чашку к губам. Делает глоток. Секундное колебание — чай слишком крепкий, английский. Она чуть морщится, но тут же прячет реакцию." },
+        { "speaker": "leila", "text": "Я просто хочу, чтобы правда нашлась. А уж кто ее найдет — британский профессор или девчонка из Луксора — какая разница? Главное, чтобы убийца не ушел." },
+        { "speaker": null, "text": "Повисает пауза. За пределами веранды кричат птицы, где-то вдалеке слышен призыв к вечерней молитве." },
+        { "speaker": "finn", "text": "«Правда». Смешное слово для археолога. Мы всю жизнь ищем правду в песке, а она, оказывается, просто лежит на поверхности. Или… висит у нас на поясе." },
+        { "speaker": null, "text": "Лейла ставит чашку и вдруг замирает." },
+        { "speaker": "leila", "text": "Финн. А где блокнот Фогеля? Тот самый, с зашифрованными записями. Махмуд сказал, что в карманах ничего не было. Но ты сам говорил, что у него нашли блокнот?" },
+        { "speaker": null, "text": "Броская усмешка промелькнула в губах археолога, однако он тут же вернул себе сосредоточенный вид." },
+        { "speaker": "finn", "text": "Я видел его в отчёте. «Личные записи, изъяты для изучения». Должен быть в участке, в сейфе." },
+        { "speaker": "leila", "text": "Сегодня днём Махмуд клялся, что никаких записей не было. Только кошелек и часы. Если в рапорте написано одно, а полицейский говорит другое…" },
+        { "speaker": null, "text": "Она смотрит в темноту за верандой." },
+        { "speaker": "leila", "text": "Кто-то очень хочет, чтобы мы искали убийцу вслепую. Блокнот либо уничтожили, либо… продали." },
+        { "speaker": "finn", "text": "Но кто?" },
+        { "speaker": "leila", "text": "Это нам и предстоит узнать. И я даже знаю, с чего начать." },
+        { "speaker": null, "text": "Камера задерживается на лице Лейлы. В ее глазах — смесь азарта охотника и ледяного спокойствия." },
+        { "speaker": null, "text": "Где-то вдалеке слышится стрекот цикад и лай собаки." },
+        { "speaker": "leila", "text": "Кто-то умный заметает следы. Но он не знает одного: я выросла среди песчаных барханов. Я научусь читать и эти следы." }
+      ],
+      "clear_text": false,
+      "next_node": "episode_1_end",
+      "visual_links": ["episode_1_end"],
+      "is_end": false,
+      "metadata": {},
+      "checkpoint": true,
+      "camera": "leila_closeup"
+    },
+    "episode_1_end": {
+      "id": "episode_1_end",
+      "title": "Конец первой серии",
+      "pid": "20",
+      "tags": [],
+      "hidden": false,
+      "background": "background_osiris.jpg",
+      "characters": [],
+      "hide_characters": [],
+      "dialog": [
+        { "speaker": null, "text": "Продолжение следует..." }
+      ],
+      "clear_text": false,
+      "actions": [
+        { "type": "save_all_globals" }
+      ],
+      "is_end": true,
+      "metadata": {},
+      "checkpoint": false
+    }
+  },
+  "start_node": "init_globals",
+  "save_globals": [],
+  "save_all_globals": true
+}

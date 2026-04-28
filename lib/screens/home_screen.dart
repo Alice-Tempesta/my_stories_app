@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_stories_app/screens/story_screen.dart';
 import '../widgets/story/story_cover_with_frames.dart';
 import '../models/story_model.dart';
 import '../theme/app_theme.dart';
@@ -33,7 +34,11 @@ class HomeScreen extends StatelessWidget {
         vectorColor: AppTheme.goldDark,            // золотой цвет
 
         onTap: () {
-          print('Нажали на историю: ${story.title}');
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => const StoryScreen(),
+            ),
+          );
         },
       ),
     );
