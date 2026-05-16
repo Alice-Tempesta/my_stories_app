@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'screens/menu_screen.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized(); // ✅ REQUIRED
   runApp(const MyApp());
 }
 

@@ -20,6 +20,7 @@ class StoryScreen extends StatefulWidget {
 class _StoryScreenState extends State<StoryScreen>
     with WidgetsBindingObserver {
   StoryEngine? _engine;
+  String? _currentBackground;
   Node? _node;
   int _dialogIndex = 0;
   bool _loading = true;
@@ -32,31 +33,58 @@ class _StoryScreenState extends State<StoryScreen>
   }
 
   Future<void> _init() async {
-    final episode =
-    await EpisodeLoader.load('assets/json/ep1.json');
-    print(episode);
+    try {
+      final episode =
+      await EpisodeLoader.load('assets/json/ep1.json');
 
-    final (nodeId, savedState) =
-    await StoryPersistence.load();
+      String? nodeId;
+      Map<String, dynamic>? savedState;
 
-    final engine = StoryEngine(
-      episode: episode,
-      state: GameState(savedState),
-      startNodeOverride: nodeId,
-    );
+      try {
+        (nodeId, savedState) = await StoryPersistence.load();
+      } catch (e) {
+        debugPrint('SharedPreferences failed: $e');
+        // fallback to fresh start
+      }
 
-    engine.nodeStream.listen((n) {
-      setState(() {
-        _node = n;
-        _dialogIndex = 0;
+      final engine = StoryEngine(
+        episode: episode,
+        state: GameState(savedState),
+        startNodeOverride: nodeId,
+      );
+
+      engine.nodeStream.listen((n) {
+        setState(() {
+          _node = n;
+          _dialogIndex = 0;
+
+          /// ✅ update bg only if node specifies one
+          if (n.background != null &&
+              n.background!.isNotEmpty) {
+            _currentBackground = n.background;
+          }
+        });
       });
-    });
 
-    setState(() {
-      _engine = engine;
-      _node = engine.currentNode;
-      _loading = false;
-    });
+      setState(() {
+        _engine = engine;
+        _node = engine.currentNode;
+
+        /// first node background logic
+        if (_node!.background != null &&
+            _node!.background!.isNotEmpty) {
+          _currentBackground = _node!.background;
+        }
+        _loading = false;
+      });
+    } catch (e, s) {
+      debugPrint('INIT ERROR: $e');
+      debugPrintStack(stackTrace: s);
+
+      setState(() {
+        _loading = false;
+      });
+    }
   }
 
   @override
@@ -100,6 +128,12 @@ class _StoryScreenState extends State<StoryScreen>
     //   );
     // }
 
+    if (_node == null) {
+      return const Scaffold(
+        body: Center(
+          child: Text('INIT FAILED'),
+        ),
+      );}
     final dialog = _node!.dialog.isNotEmpty
         ? _node!.dialog[_dialogIndex]
         : null;
@@ -113,9 +147,9 @@ class _StoryScreenState extends State<StoryScreen>
             children: [
               Positioned.fill(
                 child: Image.asset(
-                  AssetResolver.bg(_node!.background),
+                  AssetResolver.bg(_currentBackground),
                   fit: BoxFit.cover,
-                ),
+                )
               ),
 
               if (_node?.characters != null)
@@ -160,10 +194,10 @@ class _StoryScreenState extends State<StoryScreen>
   }
 }
 
-class _BackButton extends StatelessWidget {
+class BackButton extends StatelessWidget {
   final VoidCallback onPressed;
 
-  const _BackButton({required this.onPressed});
+  const BackButton({required this.onPressed});
 
   @override
   Widget build(BuildContext context) {

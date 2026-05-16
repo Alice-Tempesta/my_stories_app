@@ -5,35 +5,46 @@ import '../../models/character_model.dart';
 
 class CharacterWidget extends StatelessWidget {
   final CharacterModel character;
+  final double height;
 
-  const CharacterWidget({required this.character});
+  const CharacterWidget({
+    required this.character,
+    required this.height,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height * 0.5;
+    if (character.name!.isEmpty) {
+      return const SizedBox.shrink();
+    }
 
     return SizedBox(
       height: height,
       child: Stack(
         alignment: Alignment.center,
+        clipBehavior: Clip.none,
         children: [
-          /// 🧍 Base character
-          if (character.name != null)
-            Image.asset(
-            AssetResolver.character(character.name!),
-            height: height,
-            fit: BoxFit.contain,
-          ),
-
-
-          /// 🙂 Emotion overlay
-          if (character.emotion != null)
+          /// 🧍 Base character PNG
           Image.asset(
-            AssetResolver.emotion(
-              character.emotion!
+            AssetResolver.character(
+              character.name!,
             ),
             height: height,
             fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) =>
+            const SizedBox.shrink(),
+          ),
+
+          /// 🙂 Emotion overlay PNG
+          Image.asset(
+            AssetResolver.emotion(
+              character.name!,
+              character.emotion,
+            ),
+            height: height,
+            fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) =>
+            const SizedBox.shrink(),
           ),
         ],
       ),

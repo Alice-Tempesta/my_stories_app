@@ -12,7 +12,7 @@ class DialogBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 160,
+      height: 280,
       margin: const EdgeInsets.all(16),
       child: Stack(
         children: [
@@ -39,12 +39,12 @@ class DialogBox extends StatelessWidget {
                     ),
                   ),
 
-                const SizedBox(height: 8),
+                const SizedBox(height: 20),
 
                 Expanded(
                   child: Text(
                     dialog.text,
-                    style: const TextStyle(color: Colors.white),
+                    style: const TextStyle(color: Colors.black, fontSize: 19.00),
                   ),
                 ),
               ],
